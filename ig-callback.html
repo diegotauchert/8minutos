@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 minutos atrás · Instagram</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Conectando o Instagram…</h1>
+<p id="msg">Voltando ao terminal.</p>
+</main>
+<script>
+  // Repassa o código de autorização ao CLI local (porta enviada em "state").
+  var q = new URLSearchParams(location.search);
+  var port = /^\d{4,5}$/.test(q.get("state") || "") ? q.get("state") : "53682";
+  var target = "http://127.0.0.1:" + port + "/instagram" + location.search;
+  if (q.get("code") || q.get("error")) location.replace(target);
+  else document.getElementById("msg").textContent = "Nenhum código recebido.";
+</script>
+</body>
+</html>
